@@ -1,0 +1,40 @@
+"""
+Example configuration file. 
+To use:
+1. Rename this file to config.py (if not using .env)
+2. OR create a .env file with the keys.
+"""
+
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
+
+PROJECT_ROOT = Path(__file__).parent
+DATA_DIR = PROJECT_ROOT / "data"
+
+RAW_AUDIO_DIR = DATA_DIR / "raw_audio"
+GT_SUMMARY_FILE = PROJECT_ROOT / "gt_summary.csv"
+
+CLEANED_AUDIO_DIR = DATA_DIR / "cleaned_audio"
+TRANSCRIPTS_DIR = DATA_DIR / "transcripts"
+TRANSLATED_DIR = DATA_DIR / "translated_transcripts"
+CACHE_DIR = DATA_DIR / "cache"
+
+SUMMARIES_DIR = DATA_DIR / "summaries"
+RESULTS_DIR = DATA_DIR / "results"
+
+# API KEYS
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "YOUR_GEMINI_KEY")
+HF_TOKEN = os.getenv("HF_TOKEN", "YOUR_HF_TOKEN")
+
+# MODEL SETTINGS
+WHISPER_MODEL = "medium"
+WHISPER_LANGUAGE = "hi"
+DIARIZATION_PIPELINE = "pyannote/speaker-diarization-3.1"
+NUM_SPEAKERS = 2
+
+# ENSURE DIRECTORIES EXIST
+for d in [RAW_AUDIO_DIR, CLEANED_AUDIO_DIR, TRANSCRIPTS_DIR, TRANSLATED_DIR, CACHE_DIR, SUMMARIES_DIR, RESULTS_DIR]:
+    d.mkdir(parents=True, exist_ok=True)

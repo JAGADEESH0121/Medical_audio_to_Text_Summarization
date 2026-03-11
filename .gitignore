@@ -1,0 +1,31 @@
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Data Files (Audio files are included for sharing)
+data/cache/*
+data/summaries/*
+data/translated_transcripts/*
+data/results/*.csv
+!data/results/evaluation_results_gemma3_1b.csv
+!data/results/evaluation_results_qwen2.5_1.5b.csv
+
+# Ignore intermediate binaries but allow audio
+*.pkl
+*.gguf
+
+# Local credentials and Mac system files
+config.py
+.env
+.DS_Store
+
+# Artifacts/Gemini temporary files
+.gemini/
+.agents/
